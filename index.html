@@ -1,26 +1,48 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <title>בדיקת Cloudflare Turnstile</title>
-    <!-- טעינת הסקריפט של קלאודפלייר -->
-    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  <meta charset="UTF-8">
+  <title>בדיקת Cloudflare Turnstile</title>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body>
 
-    <h2>בדיקת אנטי-רובוט</h2>
-    
-    <form>
-        <label for="username">שם משתמש:</label><br>
-        <input type="text" id="username" placeholder="הכנס שם" required>
-        <br><br>
-        
-        <!-- הווידג'ט של Turnstile עם מפתח בדיקה שגורם לו לפעול תמיד -->
-        <div class="cf-turnstile" data-sitekey="1x00000000000000000000AA"></div>
-        
-        <br>
-        <button type="submit">שלח</button>
-    </form>
+  <h2>בדיקת אנטי-רובוט</h2>
+  <form id="form">
+    <label for="username">שם משתמש:</label><br>
+    <input type="text" id="username" name="username" placeholder="הכנס שם" required>
+    <br><br>
+
+    <div class="cf-turnstile" 
+         data-sitekey="0x4AAAAAAGUU2LGTZDy2MR6x"
+         data-callback="onTurnstileSuccess"
+         data-expired-callback="onTurnstileExpired">
+    </div>
+    <br>
+
+    <button type="submit" id="submit" disabled>שלח</button>
+  </form>
+
+  <script>
+    const submitBtn = document.getElementById('submit');
+    const form = document.getElementById('form');
+
+    function onTurnstileSuccess(token) {
+      submitBtn.disabled = false;
+    }
+
+    function onTurnstileExpired() {
+      submitBtn.disabled = true;
+    }
+
+    form.addEventListener('submit', function(event) {
+      const turnstileResponse = document.querySelector('[name="cf-turnstile-response"]');
+      if (!turnstileResponse || !turnstileResponse.value) {
+        event.preventDefault();
+        alert('אנא השלם את אימות האבטחה לפני שליחת הטופס.');
+      }
+    });
+  </script>
 
 </body>
 </html>
