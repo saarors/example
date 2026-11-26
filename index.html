@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>בדיקת Cloudflare Turnstile</title>
-    <!-- טעינת הסקריפט של Cloudflare -->
+    <!-- טעינת הסקריפט של קלאודפלייר -->
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body>
@@ -11,11 +11,12 @@
     <h2>בדיקת אנטי-רובוט</h2>
     
     <form>
-        <input type="text" placeholder="הכנס שם" required>
+        <label for="username">שם משתמש:</label><br>
+        <input type="text" id="username" placeholder="הכנס שם" required>
         <br><br>
         
-        <!-- הצגת הווידג'ט של Turnstile -->
-        <div class="cf-turnstile" data-sitekey="0x4AAAAAAGUU2LjBrQPrwIGcCsgEaECgkuM"></div>
+        <!-- הווידג'ט של Turnstile עם מפתח בדיקה שגורם לו לפעול תמיד -->
+        <div class="cf-turnstile" data-sitekey="1x00000000000000000000AA"></div>
         
         <br>
         <button type="submit">שלח</button>
