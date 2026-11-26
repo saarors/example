@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>בדיקת Cloudflare Turnstile</title>
+    <!-- טעינת הסקריפט של Cloudflare -->
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+</head>
+<body>
+
+    <h2>בדיקת אנטי-רובוט</h2>
+    
+    <form>
+        <input type="text" placeholder="הכנס שם" required>
+        <br><br>
+        
+        <!-- הצגת הווידג'ט של Turnstile -->
+        <div class="cf-turnstile" data-sitekey="0x4AAAAAAGUU2LjBrQPrwIGcCsgEaECgkuM"></div>
+        
+        <br>
+        <button type="submit">שלח</button>
+    </form>
+
+</body>
+</html>
